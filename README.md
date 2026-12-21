@@ -1,18 +1,20 @@
-# Orbi · Conversational Flight Search
+# Orbi
 
-A full-stack travel application that turns natural-language trip requests into structured flight-search results, with accounts, saved searches and a sandbox checkout flow.
+“I want to fly from Cairo to Rome next Friday and come back on Sunday.”
 
-**Status: development prototype.** Intended for code review and local development; production readiness and completed real-world bookings are not claimed.
+That's the idea behind Orbi. Type the trip in one go, it asks about anything missing and looks up flights through Duffel. You can save the search and track price drops too.
 
-## What to review
+Checkout uses Stripe in test mode. You won't get a real ticket here.
+
+## What's in the app
 
 - **Search:** conversational input, structured trip parameters, clarification, Duffel search and normalized offers.
-- **Booking boundaries:** offer selection, passenger details, Stripe payment intents, webhooks and booking-state handling.
+- **Checkout:** offer selection, passenger details, Stripe payment intents, webhooks and booking-state handling.
 - **Accounts:** authentication, profiles, recovery and multi-factor authentication support.
-- **Background features:** tracked searches, price-drop checks and notification adapters.
+- **Price alerts:** tracked searches, price-drop checks and notification adapters.
 - **Tests:** unit/API tests under `src/__tests__` and browser scenarios under `e2e`.
 
-The project contains incomplete flows. Read the [product-quality backlog](docs/product-quality/README.md) before treating any integration as production-ready.
+Here's [what still needs work](docs/product-quality/README.md).
 
 ## Technology
 

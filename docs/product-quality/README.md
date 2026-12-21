@@ -1,14 +1,8 @@
 # Product quality queue
 
-The Product Agent's diagnostic output, and the work queue for the two
-agents that execute it: the Fullstack Engineer (functional/logic items)
-and the UI Agent (visual/craft items, see `owner` in the schema below).
-One markdown file per item, not a single shared log - a single shared
-file written by one agent and edited by another is exactly the collision
-pattern that caused the real sitemap.ts/layout.tsx incident documented in
-CLAUDE.md's Parallel Agent Protocol (two branches silently reverting each
-other's changes to the same file). One file per item means two items in
-flight never touch the same file.
+Keep each bug or improvement in its own file. We had two branches overwrite each other's changes to `sitemap.ts` and `layout.tsx` before, so this way two people can work on separate issues without editing the same list.
+
+The Product Agent files each issue. Use `owner` below to route logic bugs to the Fullstack Engineer and visual issues to the UI Agent. See the Parallel Agent Protocol in `CLAUDE.md` for the original incident.
 
 Filename: `BUG-0001-short-slug.md` or `IMP-0001-short-slug.md`. IDs are
 sequential per type, never reused even if an item is closed as wontfix/stale.
